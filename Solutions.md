@@ -3,11 +3,60 @@
 | Problem/Task | Solution |
 | -------------|----------|
 |Focus InputElement from ViewModel | [FocusChildBehavior](##FocusChildBehavior) |
+|Map Key to Command | [FilterKeyCommandAction](##FilterKeyCommandAction) |
+|maps command to event | [EventCommand](##EventCommand)|
 
 ## EventCommand
 
+Simple wrapper that maps a command to an event. 
+
+Used to create alternative communication channel from ViewModel to View.
+or in other words to send a notification from ViewModel to the View (or a Behavior).
+Similar to `INotifyPropertyChanged`
+
+How it is used: 
+The view (or a behavior) binds the `Command` property to a command in the ViewModel and can attach an event handler to the `ExecuteEvent` event.
+
+Used by: [FocusChildBehavior](##FocusChildBehavior)
+
+###### View/Behavior:
+```csharp
+void Init() {
+    var ec = new EventCommand();
+    ec.Command = DataContext.ViewCommand;
+    ec.ExecuteEvent+=OnCommand;
+}
+private void OnCommand(object sender, EventArgs e) {
+    
+}
+```
+###### ViewModel:
+```csharp
+public class MyViewModel : AViewModelBase {
+
+    public EventCommand ViewCommand { get; } = new();
+
+    void SampleInvokeCommand() {
+        ViewCommand.Execute(nameof(MyString));
+    }
+}
+```
+
 ## FilterKeyCommandAction
 
+```xaml
+<TextBox>
+    <b:Interaction.Triggers>
+        <b:EventTrigger EventName="LostFocus">
+            <b:InvokeCommandAction Command="{Binding EndRenameAction}" />
+        </b:EventTrigger>
+        <b:EventTrigger EventName="KeyDown">
+            <f:FilterKeyCommandAction TriggerKey="Enter" Command="{Binding EndEditAction}" />
+            <f:FilterKeyCommandAction TriggerKey="Escape" Command="{Binding EndEditAction}" CommandParameter="Cancel"/>
+        </b:EventTrigger>
+    </b:Interaction.Triggers>
+</TextBox>
+```
 ## FocusChildBehavior
 
 How to focus 'MyStringTextBox' from 'MyViewModel'?
