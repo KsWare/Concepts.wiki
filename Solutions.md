@@ -6,8 +6,8 @@
 |Map Key to Command | [FilterKeyCommandAction](##FilterKeyCommandAction) |
 |maps command to event | [EventCommand](##EventCommand)|
 |specify 2 brushes at once|[LightDarkBrushExtension](##LightDarkBrushExtension)|
-|switch between light/dark mode|[DarkMode](##DarkMode)[LightDarkBrushExtension](##LightDarkBrushExtension)
-
+|switch between light/dark mode|[DarkMode](##DarkMode) / [LightDarkBrushExtension](##LightDarkBrushExtension)
+|specify behaviors in style|[BehaviorCollection](##BehaviorCollection)
 ## EventCommand
 
 Simple wrapper that maps a command to an event. 
@@ -115,3 +115,34 @@ DarkMode is a simple attached property. Usage `p:DarkMode.IsEnabled="True"`
 ```
 
 Tags: dark-mode, theme-switch
+
+## BehaviorCollection
+
+##### Does not work:
+<Setter Property="b:Interaction.Behaviors">
+    <Setter.Value>
+        <b:BehaviorCollection>
+            <my:MyBehavior>
+        </b:BehaviorCollection>
+    </Setter.Value>
+</Setter>
+
+Due to limitations in Microsoft.Xaml.Behaviors we have to find a workaround to define Behaviors in a Style.  
+a) we need a new collection for Behaviors because `BehaviorCollection` has no public constructur (why ever)
+b) we need a new attached property that accepts the new collection
+
+The new attached  property `p:Interaction.Behaviors` will add all behaviors definied in the new class `p.BehaviorCollection` to the
+`i:Interaction.Behaviors` attached property. This is crazy, but this is what happens when classes are designed too restrictively.
+
+```XAML
+<Style>
+    <Setter Property="p:Interaction.Behaviors">
+        <Setter.Value>
+            <p:BehaviorCollection>
+                <p:CenterOrLeftAlignmentBehavior/>
+            </p:BehaviorCollection>
+        </Setter.Value>
+    </Setter>
+</Style>
+```
+
