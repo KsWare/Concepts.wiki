@@ -119,6 +119,7 @@ Tags: dark-mode, theme-switch
 ## BehaviorCollection
 
 ##### Does not work:
+```XAML
 <Setter Property="b:Interaction.Behaviors">
     <Setter.Value>
         <b:BehaviorCollection>
@@ -126,9 +127,9 @@ Tags: dark-mode, theme-switch
         </b:BehaviorCollection>
     </Setter.Value>
 </Setter>
-
+```
 Due to limitations in Microsoft.Xaml.Behaviors we have to find a workaround to define Behaviors in a Style.  
-a) we need a new collection for Behaviors because `BehaviorCollection` has no public constructur (why ever)
+a) we need a new collection for Behaviors because `BehaviorCollection` has no public constructur (why ever)  
 b) we need a new attached property that accepts the new collection
 
 The new attached  property `p:Interaction.Behaviors` will add all behaviors definied in the new class `p.BehaviorCollection` to the
