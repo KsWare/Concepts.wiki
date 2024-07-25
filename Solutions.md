@@ -8,6 +8,7 @@
 |specify 2 brushes at once|[LightDarkBrushExtension](##LightDarkBrushExtension)|
 |switch between light/dark mode|[DarkMode](##DarkMode) / [LightDarkBrushExtension](##LightDarkBrushExtension)
 |specify behaviors in style|[BehaviorCollection](##BehaviorCollection)
+|align center or left|[CenterOrLeftAlignmentBehavior](##CenterOrLeftAlignmentBehavior)
 ## EventCommand
 
 Simple wrapper that maps a command to an event. 
@@ -146,4 +147,17 @@ The new attached  property `p:Interaction.Behaviors` will add all behaviors defi
     </Setter>
 </Style>
 ```
+Tags: 
 
+## CenterOrLeftAlignmentBehavior
+
+Do yoy need to center content, but if the content is too large, left AND right is trimmed? 
+Then the `ContentAlignment` should switch from `Center` to `Left`.
+
+```xaml
+<Button MaxWidth="100">
+    <b:Interaction.Behaviors>
+        <bex:CenterOrLeftAlignmentBehavior/>
+    </b:Interaction.Behaviors>
+</Button>
+```
