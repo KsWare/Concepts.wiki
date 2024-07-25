@@ -5,6 +5,8 @@
 |Focus InputElement from ViewModel | [FocusChildBehavior](##FocusChildBehavior) |
 |Map Key to Command | [FilterKeyCommandAction](##FilterKeyCommandAction) |
 |maps command to event | [EventCommand](##EventCommand)|
+|specify 2 brushes at once|[LightDarkBrushExtension](##LightDarkBrushExtension)|
+|switch between light/dark mode|[DarkMode](##DarkMode)[LightDarkBrushExtension](##LightDarkBrushExtension)
 
 ## EventCommand
 
@@ -86,3 +88,30 @@ public  class MyViewModel : AViewModelBase {
 }
 ```
 Tags: focus, viewmodel, behavior
+
+## LightDarkBrushExtension
+
+```XAML
+<Window p:DarkMode.IsEnabled="True">
+    <TextBlock 
+        Background="{p:LightDarkBrush White, Black}"
+        Foreground="{p:LightDarkBrush Black, White}" 
+    />
+</Window>
+```
+To specify only the dark brush und keep light brush untouched use
+`{p:LightDarkBrush {x:null}, Black}` or shorter `{p:LightDarkBrush Black}`
+
+Alt name: BiBrush
+
+Tags: dark-mode, theme-switch
+
+## DarkMode
+
+DarkMode is a simple attached property. Usage `p:DarkMode.IsEnabled="True"`
+
+```XAML
+<Window p:DarkMode.IsEnabled="True">
+```
+
+Tags: dark-mode, theme-switch
